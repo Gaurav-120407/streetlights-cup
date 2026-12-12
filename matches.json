@@ -1,0 +1,69 @@
+{
+  "tournament": "Streetlights Cup 2026",
+  "season": "Season 1",
+  "teams": [
+    "Kota Kings",
+    "Jaipur Jaguars",
+    "Marine Mavericks",
+    "Old Fort Strikers",
+    "Lake City XI"
+  ],
+  "matches": [
+    {
+      "id": 1,
+      "team1": "Kota Kings",
+      "team2": "Jaipur Jaguars",
+      "score1": 142,
+      "score2": 138
+    },
+    {
+      "id": 2,
+      "team1": "Marine Mavericks",
+      "team2": "Old Fort Strikers",
+      "score1": 84,
+      "score2": 0
+    },
+    {
+      "id": 3,
+      "team1": "Kota Kings",
+      "team2": "Marine Mavericks",
+      "score1": 115,
+      "score2": 115
+    },
+    {
+      "id": 4,
+      "team1": "Jaipur Jaguars",
+      "team2": "Old Fort Strikers",
+      "score1": 128,
+      "score2": 96
+    },
+    {
+      "id": 5,
+      "team1": "Jaipur Jaguars",
+      "team2": "Marine Mavericks",
+      "score1": 110,
+      "score2": 102
+    },
+    {
+      "id": 6,
+      "team1": "Kota Kings",
+      "team2": "Old Fort Strikers",
+      "score1": 134,
+      "score2": 108
+    },
+    {
+      "id": 7,
+      "team1": "Marine Mavericks",
+      "team2": "Jaipur Jaguars",
+      "score1": 124,
+      "score2": 118
+    },
+    {
+      "id": 8,
+      "team1": "Kota Kings",
+      "team2": "Old Fort Strikers",
+      "score1": 94,
+      "score2": null
+    }
+  ]
+}
