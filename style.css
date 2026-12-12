@@ -357,16 +357,17 @@ body.modal-open {
 }
 
 table {
+  table-layout: fixed;
   width: 100%;
-  min-inline-size: 36rem;
+  min-inline-size: 32rem;
   border-collapse: separate;
   border-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 
 thead th {
-  padding: 0.85rem 0.9rem;
-  text-align: end;
+  padding: 0.85rem 0.25rem;
+  text-align: center;
   font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -379,13 +380,25 @@ thead th {
 
 thead th:first-child,
 tbody td:first-child {
+  inline-size: 2.5rem;
   text-align: center;
-  inline-size: 3rem;
+  padding-inline: 0.25rem;
 }
 
 thead th:nth-child(2),
 tbody th.team-cell {
+  inline-size: auto;
   text-align: start;
+  padding-inline: 0.6rem;
+  white-space: normal;
+}
+
+thead th:nth-child(n + 3),
+tbody td:nth-child(n + 3) {
+  inline-size: 3.25rem;
+  text-align: center;
+  padding-inline: 0.25rem;
+  white-space: nowrap;
 }
 
 tbody tr {
@@ -398,10 +411,8 @@ tbody tr:hover {
 
 tbody td,
 tbody th.team-cell {
-  padding: 0.95rem 0.9rem;
-  text-align: end;
+  padding-block: 0.9rem;
   border-block-end: 1px solid var(--border-subtle);
-  white-space: nowrap;
   font-size: 0.95rem;
 }
 
@@ -416,9 +427,22 @@ tbody th.team-cell {
 }
 
 .team-identity {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
+  min-inline-size: 0;
+}
+
+.team-text-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  min-inline-size: 0;
+}
+
+.team-name {
+  overflow-wrap: break-word;
 }
 
 .rank-num {
@@ -495,7 +519,6 @@ tbody tr.is-idle .team-chip {
 }
 
 .badge-fav {
-  margin-inline-start: 0.4rem;
   color: #fff7e6;
   background: linear-gradient(135deg, rgba(226, 61, 42, 0.85), rgba(232, 195, 106, 0.35));
   border: 1px solid rgba(232, 195, 106, 0.65);
@@ -820,17 +843,17 @@ dialog.onboarding-modal::backdrop {
 }
 
 .team-option {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  min-block-size: 3rem;
+  box-sizing: border-box;
+  min-block-size: 3.125rem;
   padding: 0.65rem 0.9rem;
   border-radius: 11px;
   border: 1px solid var(--border-subtle);
   background: rgba(255, 255, 255, 0.03);
   cursor: pointer;
-  transition: border-color var(--ease-fast), background-color var(--ease-fast), box-shadow var(--ease-fast);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .team-option:hover {
@@ -840,13 +863,17 @@ dialog.onboarding-modal::backdrop {
 
 .team-option.is-selected,
 .team-option:has(input:checked) {
-  border-color: rgba(232, 195, 106, 0.75);
+  border-color: rgba(232, 195, 106, 0.78);
   background: linear-gradient(
     90deg,
     rgba(226, 61, 42, 0.16) 0%,
     rgba(232, 195, 106, 0.12) 100%
   );
-  box-shadow: 0 0 16px rgba(226, 61, 42, 0.2);
+  box-shadow: 0 0 16px rgba(226, 61, 42, 0.22);
+}
+
+.team-option input:focus-visible {
+  outline: none;
 }
 
 .team-option:has(input:focus-visible) {
@@ -860,19 +887,6 @@ dialog.onboarding-modal::backdrop {
   gap: 0.65rem;
   font-weight: 600;
   font-size: 0.94rem;
-}
-
-.team-option-check {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--gold);
-  opacity: 0;
-  transition: opacity var(--ease-fast);
-}
-
-.team-option.is-selected .team-option-check,
-.team-option:has(input:checked) .team-option-check {
-  opacity: 1;
 }
 
 .modal-actions {
@@ -947,8 +961,8 @@ dialog.onboarding-modal::backdrop {
   margin: 0;
 }
 
-/* Visually hidden utility */
-.visually-hidden:where(:not(:focus-within, :active)) {
+/* Visually hidden utility (stays clipped on focus/active so radio inputs never jump layout) */
+.visually-hidden {
   position: absolute !important;
   clip-path: inset(50%) !important;
   overflow: hidden !important;

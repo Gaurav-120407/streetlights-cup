@@ -414,36 +414,41 @@ function renderStandings(standingsArray, favoriteTeam) {
     identity.className = "team-identity";
     identity.appendChild(createTeamChip(team.name));
 
+    const textWrap = document.createElement("span");
+    textWrap.className = "team-text-wrap";
+
     const nameSpan = document.createElement("span");
+    nameSpan.className = "team-name";
     nameSpan.textContent = team.name;
-    identity.appendChild(nameSpan);
+    textWrap.appendChild(nameSpan);
 
     if (isFavorite) {
       const favPill = document.createElement("span");
       favPill.className = "badge badge-fav";
       favPill.textContent = "YOUR TEAM";
-      identity.appendChild(favPill);
+      textWrap.appendChild(favPill);
     }
 
+    if (isIdle) {
+      const idleBadge = document.createElement("span");
+      idleBadge.className = "badge badge-no-data";
+      idleBadge.textContent = "No data";
+      textWrap.appendChild(idleBadge);
+    }
+
+    identity.appendChild(textWrap);
     teamCell.appendChild(identity);
     row.appendChild(teamCell);
 
     if (isIdle) {
-      // Idle teams (0 completed matches) show "No data" instead of zeros,
-      // distinguishing them from a team that played and lost every match.
-      const idleColumns = ["No data", "No data", "No data", "No data", "No data", "No data"];
-      idleColumns.forEach((label, colIdx) => {
+      // Idle teams (0 completed matches) show "—" across stat cells plus one "No data" badge,
+      // keeping number columns narrow and distinct from teams that played and lost everything.
+      const idleValues = ["—", "—", "—", "—", "—", "—"];
+      for (const dash of idleValues) {
         const td = document.createElement("td");
-        if (colIdx === 4) {
-          const badge = document.createElement("span");
-          badge.className = "badge badge-no-data";
-          badge.textContent = label;
-          td.appendChild(badge);
-        } else {
-          td.textContent = label;
-        }
+        td.textContent = dash;
         row.appendChild(td);
-      });
+      }
     } else {
       const rd = runDifference(team);
       const values = [
@@ -615,9 +620,7 @@ function openOnboardingModal(teams, currentProfile, options = {}) {
     ? teams.filter((t) => typeof t === "string" && t.trim() !== "")
     : [];
 
-  let selectedTeam = teamList.includes(currentProfile.favoriteTeam)
-    ? currentProfile.favoriteTeam
-    : "";
+  let selectedTeam = "";
 
   const form = document.createElement("form");
   form.className = "modal-form";
@@ -738,12 +741,6 @@ function openOnboardingModal(teams, currentProfile, options = {}) {
     radio.name = "favoriteTeam";
     radio.value = teamName;
     radio.className = "visually-hidden";
-    radio.required = true;
-
-    if (selectedTeam === teamName) {
-      radio.checked = true;
-      optionLabel.classList.add("is-selected");
-    }
 
     const left = document.createElement("span");
     left.className = "team-option-left";
@@ -753,11 +750,6 @@ function openOnboardingModal(teams, currentProfile, options = {}) {
     nameText.textContent = teamName;
     left.appendChild(nameText);
 
-    const checkMark = document.createElement("span");
-    checkMark.className = "team-option-check";
-    checkMark.setAttribute("aria-hidden", "true");
-    checkMark.textContent = "Selected";
-
     radio.addEventListener("change", () => {
       selectedTeam = radio.value;
       for (const lbl of optionLabels) {
@@ -766,7 +758,7 @@ function openOnboardingModal(teams, currentProfile, options = {}) {
       submitBtn.disabled = selectedTeam === "";
     });
 
-    optionLabel.append(radio, left, checkMark);
+    optionLabel.append(radio, left);
     optionLabels.push(optionLabel);
     teamOptionsContainer.appendChild(optionLabel);
   }
@@ -806,9 +798,7 @@ function openOnboardingModal(teams, currentProfile, options = {}) {
     if (isStep1) {
       nicknameInput.focus();
     } else {
-      const checkedRadio = teamOptionsContainer.querySelector("input:checked");
-      const firstRadio = teamOptionsContainer.querySelector("input");
-      (checkedRadio || firstRadio || title).focus();
+      title.focus();
     }
   }
 
