@@ -11,80 +11,66 @@
   "matches": [
     {
       "id": 1,
-      "team1": "Kota Kings",
-      "team2": "Jaipur Jaguars",
-      "score1": 148,
-      "score2": 142
-    },
-    {
-      "id": 2,
-      "team1": "Marine Mavericks",
-      "team2": "Old Fort Strikers",
-      "score1": 96,
+      "team1": "Lake City XI",
+      "team2": "Marine Mavericks",
+      "score1": 162,
       "score2": 0
     },
     {
-      "id": 3,
+      "id": 2,
       "team1": "Kota Kings",
-      "team2": "Marine Mavericks",
-      "score1": 127,
-      "score2": 127
+      "team2": "Old Fort Strikers",
+      "score1": 134,
+      "score2": 134
+    },
+    {
+      "id": 3,
+      "team1": "Lake City XI",
+      "team2": "Kota Kings",
+      "score1": 140,
+      "score2": 128
     },
     {
       "id": 4,
-      "team1": "Jaipur Jaguars",
+      "team1": "Lake City XI",
       "team2": "Old Fort Strikers",
-      "score1": 136,
-      "score2": 119
+      "score1": 151,
+      "score2": 139
     },
     {
       "id": 5,
-      "team1": "Jaipur Jaguars",
+      "team1": "Kota Kings",
       "team2": "Marine Mavericks",
-      "score1": 131,
-      "score2": 124
+      "score1": 118,
+      "score2": 92
     },
     {
       "id": 6,
-      "team1": "Kota Kings",
-      "team2": "Old Fort Strikers",
-      "score1": 154,
-      "score2": 112
+      "team1": "Old Fort Strikers",
+      "team2": "Marine Mavericks",
+      "score1": 126,
+      "score2": 100
     },
     {
       "id": 7,
-      "team1": "Marine Mavericks",
-      "team2": "Jaipur Jaguars",
-      "score1": 141,
-      "score2": 135
+      "team1": "Lake City XI",
+      "team2": "Marine Mavericks",
+      "score1": 144,
+      "score2": 120
     },
     {
       "id": 8,
-      "team1": "Jaipur Jaguars",
+      "team1": "Old Fort Strikers",
       "team2": "Kota Kings",
-      "score1": 118,
-      "score2": 118
+      "score1": 110,
+      "score2": 110
     },
     {
       "id": 9,
-      "team1": "Marine Mavericks",
-      "team2": "Old Fort Strikers",
-      "score1": 112,
-      "score2": 104
-    },
-    {
-      "id": 10,
-      "team1": "Jaipur Jaguars",
-      "team2": "Old Fort Strikers",
-      "score1": 145,
-      "score2": 130
-    },
-    {
-      "id": 11,
       "team1": "Kota Kings",
-      "team2": "Old Fort Strikers",
-      "score1": 109,
-      "score2": null
+      "team2": "Marine Mavericks",
+      "score1": null,
+      "score2": 115
     }
   ]
 }
