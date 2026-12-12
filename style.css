@@ -324,11 +324,11 @@ body.modal-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 1.9rem;
-  block-size: 1.9rem;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
   flex-shrink: 0;
   border-radius: 50%;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: #0b0f14;
@@ -346,6 +346,7 @@ body.modal-open {
 
 /* Standings table wrapper & leaderboard */
 .table-wrapper {
+  width: 100%;
   max-inline-size: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -359,15 +360,13 @@ body.modal-open {
 table {
   table-layout: fixed;
   width: 100%;
-  min-inline-size: 32rem;
+  min-width: 0;
   border-collapse: separate;
   border-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 
 thead th {
-  padding: 0.85rem 0.25rem;
-  text-align: center;
   font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -376,28 +375,30 @@ thead th {
   background: rgba(11, 15, 20, 0.55);
   border-block-end: 1px solid var(--border-gold);
   white-space: nowrap;
+  vertical-align: middle;
 }
 
 thead th:first-child,
 tbody td:first-child {
-  inline-size: 2.5rem;
+  width: 8%;
   text-align: center;
-  padding-inline: 0.25rem;
+  padding: 0.7rem 0.35rem;
 }
 
 thead th:nth-child(2),
 tbody th.team-cell {
-  inline-size: auto;
-  text-align: start;
-  padding-inline: 0.6rem;
+  width: 40%;
+  text-align: left;
+  padding: 0.7rem 0.75rem;
   white-space: normal;
+  overflow: hidden;
 }
 
 thead th:nth-child(n + 3),
 tbody td:nth-child(n + 3) {
-  inline-size: 3.25rem;
+  width: 8.66%;
   text-align: center;
-  padding-inline: 0.25rem;
+  padding: 0.7rem 0.35rem;
   white-space: nowrap;
 }
 
@@ -409,11 +410,18 @@ tbody tr:hover {
   background-color: var(--bg-row-hover);
 }
 
+thead th,
 tbody td,
 tbody th.team-cell {
-  padding-block: 0.9rem;
+  box-sizing: border-box;
+}
+
+tbody td,
+tbody th.team-cell {
   border-block-end: 1px solid var(--border-subtle);
   font-size: 0.95rem;
+  line-height: 1.35;
+  vertical-align: middle;
 }
 
 tbody tr:last-child td,
@@ -424,6 +432,12 @@ tbody tr:last-child th.team-cell {
 tbody th.team-cell {
   font-weight: 600;
   color: var(--text-primary);
+}
+
+@media (max-width: 639px) {
+  table {
+    min-width: 31rem;
+  }
 }
 
 .team-identity {
@@ -510,12 +524,13 @@ tbody tr.is-idle .team-chip {
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.55rem;
+  padding: 0.16rem 0.48rem;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .badge-fav {
