@@ -639,7 +639,6 @@ function openOnboardingModal(teams, currentProfile, options = {}) {
   const title = document.createElement("h2");
   title.id = "onboarding-title";
   title.className = "modal-title";
-  title.tabIndex = -1;
   title.textContent = "Join the Night League";
 
   const subtitle = document.createElement("p");
@@ -750,6 +749,11 @@ function openOnboardingModal(teams, currentProfile, options = {}) {
     nameText.textContent = teamName;
     left.appendChild(nameText);
 
+    const checkSlot = document.createElement("span");
+    checkSlot.className = "team-option-check";
+    checkSlot.setAttribute("aria-hidden", "true");
+    checkSlot.textContent = "✓";
+
     radio.addEventListener("change", () => {
       selectedTeam = radio.value;
       for (const lbl of optionLabels) {
@@ -758,7 +762,7 @@ function openOnboardingModal(teams, currentProfile, options = {}) {
       submitBtn.disabled = selectedTeam === "";
     });
 
-    optionLabel.append(radio, left);
+    optionLabel.append(radio, left, checkSlot);
     optionLabels.push(optionLabel);
     teamOptionsContainer.appendChild(optionLabel);
   }
@@ -798,7 +802,8 @@ function openOnboardingModal(teams, currentProfile, options = {}) {
     if (isStep1) {
       nicknameInput.focus();
     } else {
-      title.focus();
+      dialog.tabIndex = -1;
+      dialog.focus();
     }
   }
 

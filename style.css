@@ -723,10 +723,14 @@ dialog.onboarding-modal::backdrop {
   -webkit-backdrop-filter: blur(6px);
 }
 
+dialog.onboarding-modal:focus {
+  outline: none;
+}
+
 .modal-form {
-  padding: 1.25rem 1.15rem 1.35rem;
+  padding: 1.35rem 1.2rem 1.45rem;
   display: grid;
-  gap: 1.1rem;
+  gap: 1.35rem;
 }
 
 .modal-header {
@@ -734,6 +738,7 @@ dialog.onboarding-modal::backdrop {
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
+  padding-block-end: 0.25rem;
 }
 
 .modal-step-badge {
@@ -760,16 +765,23 @@ dialog.onboarding-modal::backdrop {
   color: var(--text-primary);
 }
 
+.modal-title:focus,
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
 .modal-subtitle {
-  margin: 0.3rem 0 0;
+  margin: 0.35rem 0 0;
   font-size: 0.88rem;
   color: var(--text-secondary);
 }
 
 .modal-close-btn {
-  min-inline-size: 2.5rem;
+  flex-shrink: 0;
+  min-inline-size: 2.75rem;
   min-block-size: 2.5rem;
-  padding: 0.35rem 0.65rem;
+  padding: 0.4rem 0.75rem;
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
   background: rgba(255, 255, 255, 0.05);
@@ -778,7 +790,7 @@ dialog.onboarding-modal::backdrop {
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--ease-fast), color var(--ease-fast);
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .modal-close-btn:hover {
@@ -841,12 +853,12 @@ dialog.onboarding-modal::backdrop {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.6rem;
+  gap: 0.75rem;
 }
 
 .team-legend {
   padding: 0;
-  margin-block-end: 0.35rem;
+  margin-block-end: 0.4rem;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -854,39 +866,45 @@ dialog.onboarding-modal::backdrop {
 
 .team-options {
   display: grid;
-  gap: 0.55rem;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
 }
 
 .team-option {
   position: relative;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   box-sizing: border-box;
-  min-block-size: 3.125rem;
-  padding: 0.65rem 0.9rem;
+  min-block-size: 3.4rem;
+  padding: 0.8rem 1rem;
   border-radius: 11px;
   border: 1px solid var(--border-subtle);
   background: rgba(255, 255, 255, 0.03);
   cursor: pointer;
-  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
-.team-option:hover {
-  border-color: rgba(232, 195, 106, 0.45);
-  background: rgba(232, 195, 106, 0.06);
+.team-option:hover:not(.is-selected):not(:has(input:checked)) {
+  border-color: rgba(232, 195, 106, 0.36);
+  background: rgba(255, 255, 255, 0.055);
 }
 
 .team-option.is-selected,
 .team-option:has(input:checked) {
-  border-color: rgba(232, 195, 106, 0.78);
+  border-color: rgba(232, 195, 106, 0.85);
   background: linear-gradient(
     90deg,
-    rgba(226, 61, 42, 0.16) 0%,
-    rgba(232, 195, 106, 0.12) 100%
+    rgba(226, 61, 42, 0.2) 0%,
+    rgba(232, 195, 106, 0.14) 100%
   );
-  box-shadow: 0 0 16px rgba(226, 61, 42, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 195, 106, 0.22),
+    0 0 18px rgba(226, 61, 42, 0.24);
 }
 
+.team-option input:focus,
 .team-option input:focus-visible {
   outline: none;
 }
@@ -899,16 +917,48 @@ dialog.onboarding-modal::backdrop {
 .team-option-left {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.7rem;
   font-weight: 600;
-  font-size: 0.94rem;
+  font-size: 0.95rem;
+  min-inline-size: 0;
+}
+
+.team-option .team-chip {
+  transition: transform 180ms ease;
+}
+
+.team-option.is-selected .team-chip,
+.team-option:has(input:checked) .team-chip {
+  transform: scale(1.06);
+}
+
+.team-option-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex-shrink: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 180ms ease;
+}
+
+.team-option.is-selected .team-option-check,
+.team-option:has(input:checked) .team-option-check {
+  opacity: 1;
+  visibility: visible;
 }
 
 .modal-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-block-start: 0.25rem;
+  gap: 0.65rem;
+  margin-block-start: 1.15rem;
 }
 
 .btn {
@@ -951,6 +1001,14 @@ dialog.onboarding-modal::backdrop {
 .btn-secondary:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.12);
   color: var(--text-primary);
+}
+
+.btn-primary:disabled {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+  box-shadow: none;
+  opacity: 0.7;
 }
 
 .btn:disabled {
