@@ -13,56 +13,77 @@
       "id": 1,
       "team1": "Kota Kings",
       "team2": "Jaipur Jaguars",
-      "score1": 142,
-      "score2": 138
+      "score1": 148,
+      "score2": 142
     },
     {
       "id": 2,
       "team1": "Marine Mavericks",
       "team2": "Old Fort Strikers",
-      "score1": 84,
+      "score1": 96,
       "score2": 0
     },
     {
       "id": 3,
       "team1": "Kota Kings",
       "team2": "Marine Mavericks",
-      "score1": 115,
-      "score2": 115
+      "score1": 127,
+      "score2": 127
     },
     {
       "id": 4,
       "team1": "Jaipur Jaguars",
       "team2": "Old Fort Strikers",
-      "score1": 128,
-      "score2": 96
+      "score1": 136,
+      "score2": 119
     },
     {
       "id": 5,
       "team1": "Jaipur Jaguars",
       "team2": "Marine Mavericks",
-      "score1": 110,
-      "score2": 102
+      "score1": 131,
+      "score2": 124
     },
     {
       "id": 6,
       "team1": "Kota Kings",
       "team2": "Old Fort Strikers",
-      "score1": 134,
-      "score2": 108
+      "score1": 154,
+      "score2": 112
     },
     {
       "id": 7,
       "team1": "Marine Mavericks",
       "team2": "Jaipur Jaguars",
-      "score1": 124,
-      "score2": 118
+      "score1": 141,
+      "score2": 135
     },
     {
       "id": 8,
+      "team1": "Jaipur Jaguars",
+      "team2": "Kota Kings",
+      "score1": 118,
+      "score2": 118
+    },
+    {
+      "id": 9,
+      "team1": "Marine Mavericks",
+      "team2": "Old Fort Strikers",
+      "score1": 112,
+      "score2": 104
+    },
+    {
+      "id": 10,
+      "team1": "Jaipur Jaguars",
+      "team2": "Old Fort Strikers",
+      "score1": 145,
+      "score2": 130
+    },
+    {
+      "id": 11,
       "team1": "Kota Kings",
       "team2": "Old Fort Strikers",
-      "score1": 94,
+      "score1": 109,
       "score2": null
     }
   ]
