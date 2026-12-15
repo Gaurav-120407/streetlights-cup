@@ -1,5 +1,5 @@
 /*
- * Screen-Share Walkthrough Order (script.js):
+ * Walkthrough Order (script.js):
  *  1. isValidScore(value)             — strictly accepts finite numbers >= 0 (including 0); rejects null/empty/NaN/strings
  *  2. isMatchComplete(match)          — true only when both score1 and score2 pass isValidScore
  *  3. createEmptyStats(name)          — builds zeroed team stats record
