@@ -44,7 +44,7 @@ let cachedTournamentData = null;
 function isValidScore(value) {
   // Never use `if (value)` because a real 0 score is valid while 0 is falsy in JS.
   // Also reject numeric strings like "120", null, undefined, NaN, and Infinity.
-  return typeof value === "number" && Number.isFinite(value) && value >= 0;
+  return Number.isInteger(value) && value >= 0;
 }
 
 function isMatchComplete(match) {
